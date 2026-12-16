@@ -1,0 +1,14 @@
+experiment:
+  name: wake_sleep_i20
+  out_path: results/wake_sleep_i20.json
+
+model:
+  num_classes: 60
+
+phases:
+  - name: wake
+    epochs: 1
+  - name: sleep
+    epochs: 10
+  - name: interference
+    percent: 20

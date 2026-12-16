@@ -1,0 +1,53 @@
+# Shared defaults. Any field here can be overridden by a condition-specific
+# config (e.g. only_wake.yaml, wake_sleep.yaml). Condition configs only
+# need to list the fields they change.
+
+experiment:
+  name: default
+  out_path: results/default.json
+
+data:
+  dataset: cifar10
+  data_dir: ./data
+  n_tasks: 5
+  classes_per_task: 2
+  class_order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]  # tasks = consecutive pairs
+  batch_size: 32
+  workers: 2
+
+model:
+  arch: resnet18_cifar
+  # Head size. 10 is enough for wake-only (CIFAR-10 classes).
+  # Conditions that use the sleep phase must override this to
+  # n_cl_classes + n_dream_classes (10 + 50 = 60 by default).
+  num_classes: 10
+
+training:
+  seeds: [0, 1, 2, 3, 4]
+  lr: 0.03
+  momentum: 0.9
+  weight_decay: 0.0005
+  amp: true           # mixed precision on GPU
+
+# Memory buffers used by the wake and sleep phases.
+#   short_term_capacity: samples collected from the CURRENT task.
+#                        Reset at the start of every new task.
+#   long_term_capacity:  samples kept across ALL past tasks.
+#                        Updated at end of task via reservoir sampling.
+#   wake_fraction:       portion of long-term reserved for wake replay.
+#                        The rest (1 - wake_fraction) is reserved for
+#                        NREM. Default 0.10 (10% / 90%) per Sorrenti.
+#   replay_batch_size:   how many past samples to concatenate to every
+#                        current-task batch during wake, and also the
+#                        per-side size of each NREM batch.
+memory:
+  short_term_capacity: 5000
+  long_term_capacity: 500
+  wake_fraction: 0.10
+  replay_batch_size: 32
+
+# Sequence of phases applied at every task, in order.
+# Available: "wake", "sleep" (interference will be added later).
+phases:
+  - name: wake
+    epochs: 1

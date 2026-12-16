@@ -1,0 +1,12 @@
+experiment:
+  name: wake_sleep
+  out_path: results/wake_sleep.json
+
+model:
+  num_classes: 60
+
+phases:
+  - name: wake
+    epochs: 1
+  - name: sleep
+    epochs: 10

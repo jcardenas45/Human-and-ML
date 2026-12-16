@@ -1,0 +1,9 @@
+experiment:
+  name: only_wake_i40
+  out_path: results/only_wake_i40.json
+
+phases:
+  - name: wake
+    epochs: 1
+  - name: interference
+    percent: 40

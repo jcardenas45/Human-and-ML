@@ -1,0 +1,12 @@
+# Only Wake condition: one wake epoch per task, no sleep, no regularizer.
+# Inherits everything from default.yaml unless overridden here.
+
+experiment:
+  name: only_wake
+  out_path: results/only_wake.json
+
+phases:
+  - name: wake
+    epochs: 1
+
+
