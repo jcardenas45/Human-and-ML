@@ -1,0 +1,519 @@
+{
+  "config": {
+    "experiment": {
+      "name": "wake_sleep_i40",
+      "out_path": "results/wake_sleep_i40.json"
+    },
+    "data": {
+      "dataset": "cifar10",
+      "data_dir": "./data",
+      "n_tasks": 5,
+      "classes_per_task": 2,
+      "class_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "batch_size": 32,
+      "workers": 2
+    },
+    "model": {
+      "arch": "resnet18_cifar",
+      "num_classes": 60
+    },
+    "training": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "lr": 0.03,
+      "momentum": 0.9,
+      "weight_decay": 0.0005,
+      "amp": true
+    },
+    "memory": {
+      "short_term_capacity": 5000,
+      "long_term_capacity": 500,
+      "wake_fraction": 0.1,
+      "replay_batch_size": 32
+    },
+    "phases": [
+      {
+        "name": "wake",
+        "epochs": 1
+      },
+      {
+        "name": "sleep",
+        "epochs": 10
+      },
+      {
+        "name": "interference",
+        "percent": 40
+      }
+    ]
+  },
+  "device": "cuda",
+  "amp": true,
+  "runs": [
+    {
+      "seed": 0,
+      "R": [
+        [
+          97.2,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          12.75,
+          88.65,
+          null,
+          null,
+          null
+        ],
+        [
+          0.25,
+          0.2,
+          82.35,
+          null,
+          null
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          97.0,
+          null
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          96.2
+        ]
+      ],
+      "FAA": 19.240000000000002,
+      "BWT": -91.30000000000001,
+      "tasks": [
+        {
+          "task": 1,
+          "phase_times_s": {
+            "wake": 8.807951336999395,
+            "sleep": 100.79794292999941,
+            "interference": 0.0
+          },
+          "eval_time_s": 1.1000723220022337
+        },
+        {
+          "task": 2,
+          "phase_times_s": {
+            "wake": 2.309458382002049,
+            "sleep": 99.14558987399869,
+            "interference": 2.075689594999858
+          },
+          "eval_time_s": 0.42135949700241326
+        },
+        {
+          "task": 3,
+          "phase_times_s": {
+            "wake": 2.3490891350011225,
+            "sleep": 99.3714024119945,
+            "interference": 2.061700602000201
+          },
+          "eval_time_s": 0.6200179130028118
+        },
+        {
+          "task": 4,
+          "phase_times_s": {
+            "wake": 2.2916287680018286,
+            "sleep": 99.33378318600444,
+            "interference": 2.0643078360008076
+          },
+          "eval_time_s": 0.8216696540002886
+        },
+        {
+          "task": 5,
+          "phase_times_s": {
+            "wake": 2.2989448420012195,
+            "sleep": 99.40208116199938,
+            "interference": 2.0563110490002146
+          },
+          "eval_time_s": 1.030267346999608
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "R": [
+        [
+          96.45,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5.7,
+          88.3,
+          null,
+          null,
+          null
+        ],
+        [
+          1.1,
+          0.0,
+          88.05,
+          null,
+          null
+        ],
+        [
+          0.0,
+          0.0,
+          0.55,
+          98.1,
+          null
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          96.95
+        ]
+      ],
+      "FAA": 19.39,
+      "BWT": -92.725,
+      "tasks": [
+        {
+          "task": 1,
+          "phase_times_s": {
+            "wake": 2.2320138159993803,
+            "sleep": 99.50732367700402,
+            "interference": 0.0
+          },
+          "eval_time_s": 0.21406644500166294
+        },
+        {
+          "task": 2,
+          "phase_times_s": {
+            "wake": 2.3069755739998072,
+            "sleep": 99.7056795829958,
+            "interference": 2.06392373899871
+          },
+          "eval_time_s": 0.4224126980006986
+        },
+        {
+          "task": 3,
+          "phase_times_s": {
+            "wake": 2.3167189759988105,
+            "sleep": 99.74725606801076,
+            "interference": 2.0714364609993936
+          },
+          "eval_time_s": 0.6300838640017901
+        },
+        {
+          "task": 4,
+          "phase_times_s": {
+            "wake": 2.310558272001799,
+            "sleep": 99.88843393500792,
+            "interference": 2.0829400529983104
+          },
+          "eval_time_s": 0.8323332929976459
+        },
+        {
+          "task": 5,
+          "phase_times_s": {
+            "wake": 2.3033934260020033,
+            "sleep": 99.94038504800119,
+            "interference": 2.0869321690006473
+          },
+          "eval_time_s": 1.0395093299994187
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "R": [
+        [
+          96.7,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5.5,
+          85.15,
+          null,
+          null,
+          null
+        ],
+        [
+          0.0,
+          0.1,
+          92.95,
+          null,
+          null
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          98.5,
+          null
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.05,
+          96.95
+        ]
+      ],
+      "FAA": 19.4,
+      "BWT": -93.3125,
+      "tasks": [
+        {
+          "task": 1,
+          "phase_times_s": {
+            "wake": 2.2322981059987796,
+            "sleep": 99.8955832449974,
+            "interference": 0.0
+          },
+          "eval_time_s": 0.21297017200049595
+        },
+        {
+          "task": 2,
+          "phase_times_s": {
+            "wake": 2.3103733320022,
+            "sleep": 99.56349634999424,
+            "interference": 2.0654587150020234
+          },
+          "eval_time_s": 0.5376989019969187
+        },
+        {
+          "task": 3,
+          "phase_times_s": {
+            "wake": 2.305156538001029,
+            "sleep": 100.03122164100205,
+            "interference": 2.0724434909971023
+          },
+          "eval_time_s": 0.6274381499970332
+        },
+        {
+          "task": 4,
+          "phase_times_s": {
+            "wake": 2.3261614220027695,
+            "sleep": 100.98581116500645,
+            "interference": 2.106469307000225
+          },
+          "eval_time_s": 0.8466992339999706
+        },
+        {
+          "task": 5,
+          "phase_times_s": {
+            "wake": 2.3475456229971314,
+            "sleep": 102.11453110900766,
+            "interference": 2.1055975269991904
+          },
+          "eval_time_s": 1.0636200170010852
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "R": [
+        [
+          96.4,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          2.25,
+          87.7,
+          null,
+          null,
+          null
+        ],
+        [
+          0.05,
+          0.0,
+          92.0,
+          null,
+          null
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          97.8,
+          null
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          96.5
+        ]
+      ],
+      "FAA": 19.3,
+      "BWT": -93.47500000000001,
+      "tasks": [
+        {
+          "task": 1,
+          "phase_times_s": {
+            "wake": 2.2662005509992014,
+            "sleep": 101.98678976099472,
+            "interference": 0.0
+          },
+          "eval_time_s": 0.21698529799687094
+        },
+        {
+          "task": 2,
+          "phase_times_s": {
+            "wake": 2.3466221949965984,
+            "sleep": 102.14871475300242,
+            "interference": 2.1009264870008337
+          },
+          "eval_time_s": 0.43243077700026333
+        },
+        {
+          "task": 3,
+          "phase_times_s": {
+            "wake": 2.390695248999691,
+            "sleep": 102.24085091699453,
+            "interference": 2.0992377209986444
+          },
+          "eval_time_s": 0.6412670299978345
+        },
+        {
+          "task": 4,
+          "phase_times_s": {
+            "wake": 2.3495628830023634,
+            "sleep": 102.28897296499781,
+            "interference": 2.1056001119977736
+          },
+          "eval_time_s": 0.8511495909988298
+        },
+        {
+          "task": 5,
+          "phase_times_s": {
+            "wake": 2.3490920900003402,
+            "sleep": 102.29057592200479,
+            "interference": 2.0955925720008963
+          },
+          "eval_time_s": 1.0619014949988923
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "R": [
+        [
+          96.55,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          1.1,
+          86.9,
+          null,
+          null,
+          null
+        ],
+        [
+          0.0,
+          0.0,
+          93.05,
+          null,
+          null
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          97.35,
+          null
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          96.35
+        ]
+      ],
+      "FAA": 19.27,
+      "BWT": -93.4625,
+      "tasks": [
+        {
+          "task": 1,
+          "phase_times_s": {
+            "wake": 2.2581502020002517,
+            "sleep": 102.04645910800173,
+            "interference": 0.0
+          },
+          "eval_time_s": 0.21300443500149413
+        },
+        {
+          "task": 2,
+          "phase_times_s": {
+            "wake": 2.3480231089997687,
+            "sleep": 102.3127859730048,
+            "interference": 2.104707050999423
+          },
+          "eval_time_s": 0.4257038449977699
+        },
+        {
+          "task": 3,
+          "phase_times_s": {
+            "wake": 2.391320694001479,
+            "sleep": 102.01423365800656,
+            "interference": 2.0952652839987422
+          },
+          "eval_time_s": 0.641722018001019
+        },
+        {
+          "task": 4,
+          "phase_times_s": {
+            "wake": 2.3552614840009483,
+            "sleep": 102.50454536899633,
+            "interference": 2.0996479260029446
+          },
+          "eval_time_s": 0.8560078959999373
+        },
+        {
+          "task": 5,
+          "phase_times_s": {
+            "wake": 2.3550006879995635,
+            "sleep": 102.09050706000926,
+            "interference": 2.1166927720005333
+          },
+          "eval_time_s": 1.1889046570031496
+        }
+      ]
+    }
+  ],
+  "FAA_mean": 19.32,
+  "FAA_std": 0.06418722614352415,
+  "BWT_mean": -92.85499999999999,
+  "BWT_std": 0.8243406456071403,
+  "total_time_s": 2651.915658467002
+}
